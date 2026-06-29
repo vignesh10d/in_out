@@ -1,0 +1,7 @@
+cameras:
+  - id: cam_001
+    name: "Main Entrance"
+    rtsp_url: "rtsp://admin:Eds@2012@106.51.154.217:554/Streaming/Channels/102"
+    detector_conf: 0.45
+    tracker: botsort.yaml
+    line_id: entrance_line
