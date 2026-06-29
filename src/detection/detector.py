@@ -1,16 +1,18 @@
-from ultralytics import YOLO
+from ultralytics import RTDETR
 import logging
+import torch
 
 logger = logging.getLogger(__name__)
 
 class PersonDetector:
     """
-    Wrapper for Ultralytics YOLOv8 focused strictly on person detection.
+    Wrapper for Ultralytics RT-DETR focused strictly on person detection.
     """
-    def __init__(self, model_name: str = "yolov8n.pt", conf_thresh: float = 0.45):
+    def __init__(self, model_name: str = "rtdetr-l.pt", conf_thresh: float = 0.45, device: str = None):
         self.conf_thresh = conf_thresh
-        logger.info(f"Loading YOLO model: {model_name}")
-        self.model = YOLO(model_name)
+        self.device = device or ('cuda:0' if torch.cuda.is_available() else 'cpu')
+        logger.info(f"Loading RT-DETR model: {model_name} on {self.device}")
+        self.model = RTDETR(model_name)
         # class 0 in COCO is person
         self.classes = [0]
         
@@ -25,6 +27,6 @@ class PersonDetector:
             classes=self.classes, 
             conf=self.conf_thresh,
             verbose=False,
-            device='cpu' # Using CPU by default, easily swappable if CUDA is present
+            device=self.device
         )
         return results[0]

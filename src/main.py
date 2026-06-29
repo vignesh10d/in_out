@@ -3,6 +3,15 @@ import json
 import os
 import sys
 import logging
+import torch
+
+# Patch torch.load to bypass weights_only=True default in PyTorch 2.6+
+_original_load = torch.load
+def safe_load(*args, **kwargs):
+    kwargs.setdefault('weights_only', False)
+    return _original_load(*args, **kwargs)
+torch.load = safe_load
+
 from src.pipeline import Pipeline
 
 # Configure basic logging

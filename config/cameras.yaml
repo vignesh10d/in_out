@@ -3,5 +3,15 @@ cameras:
     name: "Main Entrance"
     rtsp_url: "rtsp://admin:Eds@2012@106.51.154.217:554/Streaming/Channels/102"
     detector_conf: 0.45
+    model: rtdetr-l.pt
+    yolo_weights: models/yolov8x_person_face.pt
+    mivolo_ckpt: models/mivolo_imdb.pth.tar
+    device: cpu
+    duration: 300
     tracker: botsort.yaml
     line_id: entrance_line
+    demo_interval_frames: 5
+    demo_min_obs: 3
+    demo_inactivity_frames: 30
+    jsonl_output: output/cam_001_demographics.jsonl
+    crops_dir: output/cam_001_crops
